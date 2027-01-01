@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "underground-surveyor-portrait",
+    "caption": "Mine surveyor underground on a production level",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "load-haul-dumper-underground",
+    "caption": "LHD loader positioning on an underground level",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "development-drift-lighting",
+    "caption": "Development drift lit for survey pick-up",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "total-station-field-book",
+    "caption": "Total station set up with field book and observation notes",
+    "tag": "survey-equipment",
+    "width": 804,
+    "height": 1430,
+    "renditions": [
+      480
+    ]
+  },
+  {
+    "slug": "survey-marks-rock-face",
+    "caption": "Face pegs and survey marks painted on a stope face",
+    "tag": "mine-surveying",
+    "width": 1600,
+    "height": 1200,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "underground-tunnel-service-cables",
+    "caption": "Drive with trailing cables surveyed against the planned line",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "mine-safety-signage",
+    "caption": "Underground safety signage at a crosscut",
+    "tag": "mine-safety",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "loading-equipment-underground",
+    "caption": "Production loader working a blasted face",
+    "tag": "mine-surveying",
+    "width": 1600,
+    "height": 1200,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "stope-face-safety-sign",
+    "caption": "Stope face with mandatory no-smoking signage",
+    "tag": "mine-safety",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "underground-chamber-lighting",
+    "caption": "Chamber intersection surveyed for volume reconciliation",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "ladderway-access-tunnel",
+    "caption": "Ladderway and services surveyed through a raise",
+    "tag": "mine-surveying",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "surveyor-total-station-operation",
+    "caption": "Resident surveyor taking a shot with a total station underground",
+    "tag": "mine-surveying",
+    "width": 1072,
+    "height": 1430,
+    "renditions": [
+      480,
+      900
+    ]
+  },
+  {
+    "slug": "grade-control-face-mark",
+    "caption": "Grade control reference pegged on a development face",
+    "tag": "grade-control",
+    "width": 1080,
+    "height": 1440,
+    "renditions": [
+      480,
+      900
+    ]
+  }
+]

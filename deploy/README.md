@@ -23,7 +23,45 @@ requires `^8.3`). The following extensions must be on, and are on virtually ever
 You can confirm in **Select PHP Version → Extensions**. Nothing else is needed: no Node.js on
 the server, no queue worker, no cron job.
 
-## 2. Build the archives
+## 2. Deploy from the cPanel terminal
+
+Open **Terminal** in cPanel (or SSH) and run these two lines:
+
+```bash
+cd ~
+git clone https://github.com/ConsoleMangena/surveyor_wemuafrica.git surveyor
+bash ~/surveyor/deploy/cpanel-deploy.sh surveyorwemuafrica.co.zw
+```
+
+Pass your own domain as the argument if it is not `surveyorwemuafrica.co.zw`. The script then:
+
+1. checks PHP is 8.3+ with `pdo_sqlite`
+2. installs the production dependencies with Composer (it finds `composer`,
+   `composer2`, `~/composer.phar` or a local `composer.phar`; if none exists it stops and
+   prints the command that installs one)
+3. writes `.env` from `deploy/env.production`, pointing `APP_URL` at your domain, and generates
+   `APP_KEY`
+4. creates `database/database.sqlite`, runs the migrations and seeds the content
+5. copies `build/`, `images/`, the patched `index.php` and `.htaccess` into `~/public_html`
+6. sets `storage/` and `bootstrap/cache/` writable, then caches config, routes and views
+
+To deploy again after a push, the same command is enough:
+
+```bash
+bash ~/surveyor/deploy/cpanel-deploy.sh surveyorwemuafrica.co.zw
+```
+
+It pulls `main`, resets any edits made on the server (the repository is the source of truth),
+refreshes dependencies and assets, re-copies the web root and clears the caches. An existing
+`.env` and an existing database are left untouched, so the `APP_KEY` and any enquiries survive.
+Set `FORCE_COMPOSER=1` in front of the command when dependencies changed.
+
+The clone step needs no credentials because the repository is public. If `git` is missing, the
+script downloads the same code as a tarball instead.
+
+## 3. Or upload the archives
+
+Use this when the terminal is unavailable or Composer cannot run on the host.
 
 On your computer, in the project folder:
 
@@ -46,7 +84,7 @@ If you would rather build the vendor yourself, run
 `composer install --no-dev --optimize-autoloader` in a scratch copy and pass
 `python deploy/package.py --vendor /path/to/that/vendor`.
 
-## 3. Upload
+### Upload
 
 Both archives hold their files at the root, so each one is extracted *inside* its own folder.
 In cPanel **File Manager**:
@@ -63,7 +101,7 @@ Do not extract `surveyor-app.zip` in `public_html`, and do not extract the web a
 home folder: either mistake breaks the paths. If it happens, delete the extracted files and
 start that step again.
 
-## 4. Permissions
+### Permissions
 
 Right-click → **Change Permissions** (or `chmod` in **Terminal**):
 
@@ -75,7 +113,7 @@ chmod -R 775 ~/surveyor/storage ~/surveyor/bootstrap/cache
 `storage/` and `bootstrap/cache/` must be writable by PHP, or the site returns a blank page with
 a 500 error.
 
-## 5. Point the site at its domain
+### Point the site at its domain
 
 Open `~/surveyor/.env` in the File Manager editor and set the address it will be served from:
 
@@ -96,12 +134,12 @@ php artisan view:cache
 No terminal? Skip it: the site works without the caches, it is merely a little slower on the
 first request.
 
-## 6. Enable HTTPS
+### Enable HTTPS
 
 In cPanel, **SSL/TLS Status** → run **AutoSSL** for the domain. Once the certificate is issued,
 open `~/public_html/.htaccess` and uncomment the block at the bottom that redirects HTTP to HTTPS.
 
-## 7. Check the site
+## Check the site
 
 Visit the domain and confirm, in order:
 

@@ -136,12 +136,29 @@ Covers every route, service detail pages, 404 behaviour, presence of every field
 disk, successful enquiry storage, validation failures, honeypot rejection, project-type
 whitelisting, contact-form prefill from a service link, and the sitemap.
 
-## Deployment notes
+## Deploying
+
+The production target is cPanel shared hosting, where only `public_html` is reachable from the
+web. **[deploy/README.md](deploy/README.md) is the full runbook**; the short version:
 
 ```bash
-npm run build
+npm run build                 # assets into public/build
+python deploy/package.py      # dist/surveyor-app.zip + dist/public_html.zip
+```
+
+Upload the application archive to `~/surveyor` (above the web root) and the web archive to
+`~/public_html`, then extract each in place. `deploy/public_html/index.php` points Laravel at
+`../surveyor` and tells it to resolve the Vite build and photo manifest from the web root, so no
+paths need editing by hand. The server needs **PHP 8.3+** and nothing else: the vendor folder
+ships prebuilt, the database is SQLite, and there is no queue worker or cron job.
+
+Elsewhere (a VPS, Laravel Cloud, Docker), the standard arrangement is `public/` as the document
+root, `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_URL`, then:
+
+```bash
+composer install --no-dev --optimize-autoloader
+php artisan migrate --seed --force
 php artisan config:cache route:cache view:cache
 ```
 
-Set `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_URL`, and point `DB_*` at MySQL or
-PostgreSQL if preferred (the schema is portable). Serve `public/` as the document root.
+`DB_*` can point at MySQL or PostgreSQL instead of SQLite; the schema is portable.

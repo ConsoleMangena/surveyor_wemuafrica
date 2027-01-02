@@ -31,7 +31,7 @@ function Logo({ size = 'h-12 w-12 lg:h-14 lg:w-14', showWordmark = true }) {
                         Surveyor WemuAfrica
                     </span>
                     <span className="label mt-1.5 block text-[0.5625rem] tracking-[0.22em] text-silver-dim">
-                        Survey · GIS · Mining
+                        Land · Geomatics · Mining
                     </span>
                 </span>
             ) : null}
@@ -248,23 +248,23 @@ function Footer() {
                         <p className="label mb-5 text-silver-dim">Services</p>
                         <ul className="space-y-3">
                             <li>
+                                <Link href="/services/land-surveys" className="text-silver hover:text-bone">
+                                    Land &amp; boundary surveys
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/services/engineering-surveys" className="text-silver hover:text-bone">
+                                    Engineering surveys
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/services/mine-surveying" className="text-silver hover:text-bone">
                                     Mine surveying
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/services/topographic-surveys" className="text-silver hover:text-bone">
-                                    Topographic surveys
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/services/boundary-surveys" className="text-silver hover:text-bone">
-                                    Boundary surveys
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/services/gis-and-modelling" className="text-silver hover:text-bone">
-                                    GIS &amp; modelling
+                                <Link href="/services/geomatics-and-gis" className="text-silver hover:text-bone">
+                                    Geomatics &amp; GIS
                                 </Link>
                             </li>
                             <li>
@@ -410,7 +410,7 @@ export default function SiteLayout({ children }) {
             <div className="hidden border-b border-silver/10 bg-ink-soft lg:block">
                 <div className="mx-auto flex h-9 max-w-[86rem] items-center justify-between px-8">
                     <p className="coord text-silver-dim">
-                        {company.city}, {company.country} · Mine surveying · GIS · Land consultancy
+                        {company.city}, {company.country} · Land surveying · Geomatics · Mine surveying
                     </p>
                     <div className="flex items-center gap-6">
                         {company.phone_display ? (

@@ -19,7 +19,7 @@ createInertiaApp({
         createRoot(el).render(<App {...props} />);
     },
     // Seo already writes the full title, so do not append the brand again here
-    title: (title) => title || `${appName} · Mine surveying, GIS and land consultancy`,
+    title: (title) => title || `${appName} · Land surveying, geomatics and mine surveying`,
     progress: {
         color: '#f2762a',
         showSpinner: false,

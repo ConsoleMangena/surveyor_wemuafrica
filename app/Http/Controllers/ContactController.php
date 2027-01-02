@@ -69,9 +69,9 @@ class ContactController extends Controller
     {
         return match ($service->slug) {
             'mine-surveying' => 'Mine surveying & grade control',
-            'topographic-surveys' => 'Topographic / engineering survey',
-            'boundary-surveys' => 'Boundary, subdivision or land division',
-            'gis-and-modelling' => 'GIS, drone or 3D terrain modelling',
+            'engineering-surveys' => 'Topographic / engineering survey',
+            'land-surveys' => 'Boundary, subdivision or land division',
+            'geomatics-and-gis' => 'GIS, drone or 3D terrain modelling',
             'design-and-planning' => 'Building plans, drawings or BOQ',
             'equipment-hire' => 'Survey equipment hire',
             default => '',

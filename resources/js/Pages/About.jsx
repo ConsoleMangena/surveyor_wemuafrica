@@ -30,11 +30,11 @@ const APPROACH = [
 ];
 
 const COVERAGE = [
-    'Harare and surrounding districts',
-    'Mining belts: Kadoma, Chegutu, Kwekwe, Shurugwi',
-    'Bindura, Mazowe and the north-east',
-    'Zvishavane and the Midlands',
-    'Mutare and the eastern districts',
+    'Gweru and surrounding districts',
+    'Midlands mining belt: Kwekwe, Shurugwi, Zvishavane',
+    'Kadoma, Chegutu and the Great Dyke',
+    'Harare and the north-east',
+    'Bulawayo and the south',
     'Nationwide mobilisation on request',
 ];
 
@@ -43,13 +43,13 @@ export default function About({ images }) {
         <>
             <Seo
                 title="About"
-                description="Surveyor WemuAfrica is led by Moreblessing Kunaka, a Harare-based surveyor working across mine surveying, topographic and boundary surveys, GIS and land consultancy in Zimbabwe."
+                description="Surveyor WemuAfrica is led by Moreblessing Kunaka, a land surveyor based in Gweru, Zimbabwe, working across boundary and engineering surveys, mine surveying, geomatics, GIS and land consultancy."
             />
 
             <PageHero
                 eyebrow="The practice"
                 title="A survey is an argument. It has to hold."
-                standfirst="Surveyor WemuAfrica is a Harare-based surveying, GIS and mining consultancy. Field observations, drawings, models and reports for mines, developers, contractors and landowners across Zimbabwe."
+                standfirst="Surveyor WemuAfrica is a land surveying and geomatics practice based in Gweru. Boundaries, engineering and topographical surveys, mine surveying, GIS mapping, drawings and models for landowners, developers, contractors and mines across Zimbabwe."
                 crumbs={[{ label: 'About' }]}
             >
                 <Button href="/contact" withArrow>
@@ -73,7 +73,7 @@ export default function About({ images }) {
                                 />
                                 <figcaption className="coord flex items-center justify-between gap-4 border-t border-silver/12 px-1 pt-2 text-silver-dim">
                                     <span>Moreblessing Kunaka</span>
-                                    <span>Harare, ZW</span>
+                                    <span>Gweru, ZW</span>
                                 </figcaption>
                             </figure>
 
@@ -84,11 +84,11 @@ export default function About({ images }) {
                                 </div>
                                 <div>
                                     <dt className="label text-silver-dim">Based</dt>
-                                    <dd className="mt-2 text-sm text-bone">Harare, Zimbabwe</dd>
+                                    <dd className="mt-2 text-sm text-bone">Gweru, Zimbabwe</dd>
                                 </div>
                                 <div>
                                     <dt className="label text-silver-dim">Focus</dt>
-                                    <dd className="mt-2 text-sm text-bone">Mine survey · GIS · Land</dd>
+                                    <dd className="mt-2 text-sm text-bone">Land · Engineering · Mining</dd>
                                 </div>
                                 <div>
                                     <dt className="label text-silver-dim">Mobilisation</dt>
@@ -126,7 +126,7 @@ export default function About({ images }) {
                                 </Reveal>
                                 <Reveal delay={180}>
                                     <p>
-                                        Work is led by Moreblessing Kunaka from Harare, with field crews and
+                                        Work is led by Moreblessing Kunaka from Gweru, with field crews and
                                         drafting capacity brought in to match the job. Small enough to answer
                                         the phone, equipped enough to run a full capture and modelling
                                         workflow.
@@ -186,9 +186,9 @@ export default function About({ images }) {
                     <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
                         <Reveal>
                             <Eyebrow tone="ink">03 / Where we work</Eyebrow>
-                            <h2 className="display-md mt-5">Harare base, national reach.</h2>
+                            <h2 className="display-md mt-5">Gweru base, national reach.</h2>
                             <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink/70">
-                                The office is in Harare. Work is mobilised to site anywhere in Zimbabwe, with
+                                The office is in Gweru, on Third Street. Work is mobilised to site anywhere in Zimbabwe, with
                                 travel shown as a separate line in the quote so you can see what the distance
                                 costs.
                             </p>

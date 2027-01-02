@@ -16,8 +16,8 @@ class FaqSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'question' => 'Do you travel outside Harare?',
-                'answer' => "Yes. The office is in Harare, but work is mobilised across Zimbabwe and travel is quoted as a separate line so you can see it. Mining districts such as Kadoma, Chegutu, Kwekwe, Shurugwi and Bindura come up often, and we will travel further where the scope justifies it.",
+                'question' => 'Do you travel outside Gweru?',
+                'answer' => "Yes. The office is in Gweru, but work is mobilised across Zimbabwe and travel is quoted as a separate line so you can see it. Plot and farm enquiries around the Midlands come up often, as do mining jobs in the Kwekwe, Shurugwi, Zvishavane and Kadoma districts, and we travel further where the scope justifies it.",
                 'sort_order' => 2,
             ],
             [

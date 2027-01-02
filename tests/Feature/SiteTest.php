@@ -29,7 +29,7 @@ class SiteTest extends TestCase
                 ->has('fieldwork', 6)
                 ->has('equipment', 5)
                 ->has('hero.primary.src')
-                ->where('services.0.slug', 'mine-surveying')
+                ->where('services.0.slug', 'land-surveys')
             );
     }
 
@@ -145,11 +145,11 @@ class SiteTest extends TestCase
 
     public function test_contact_page_prefills_from_a_service_link(): void
     {
-        $this->get('/contact?service=gis-and-modelling')
+        $this->get('/contact?service=geomatics-and-gis')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->where('preselect.project_type', 'GIS, drone or 3D terrain modelling')
-                ->where('preselect.service_interest', 'GIS, remote sensing & 3D terrain modelling')
+                ->where('preselect.service_interest', 'Geomatics, GIS & 3D terrain modelling')
             );
     }
 
@@ -171,6 +171,25 @@ class SiteTest extends TestCase
                 ->where('company.whatsapp_url', fn ($url) => str_starts_with($url, 'https://wa.me/263779933841'))
                 ->where('company.email', 'info@surveyorwemuafrica.co.zw'),
             );
+    }
+
+    public function test_location_and_google_profile_match_the_business_listing(): void
+    {
+        $this->get('/about')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('company.city', 'Gweru')
+                ->where('company.address_street', 'Third Street')
+                ->where('company.address_region', 'Midlands Province')
+                ->where('company.google.reviews', 3)
+                ->where('company.google.rating', fn ($rating) => (float) $rating >= 4.5),
+            );
+
+        // The address reaches the rendered page, not only the shared props.
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('Third Street', false)
+            ->assertSee('Gweru', false);
     }
 
     public function test_structured_data_carries_the_published_number(): void

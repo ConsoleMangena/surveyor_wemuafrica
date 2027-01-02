@@ -76,12 +76,12 @@
     "src": "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-vietnamese-wght-normal.woff2"
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-D9bZdHHz.js",
+    "file": "assets/app-CJ-7x5eW.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
     "css": [
-      "assets/app-4VinAFCS.css"
+      "assets/app-BPx9tFZa.css"
     ],
     "assets": [
       "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",

@@ -13,7 +13,7 @@ export default function ServicesIndex({ services, categories }) {
         <>
             <Seo
                 title="Services"
-                description="Mine surveying and grade control, topographic and engineering surveys, boundary and land division, GIS and 3D modelling, design and town planning, and survey equipment hire, in Harare, Zimbabwe."
+                description="Land and boundary surveying, engineering and topographical surveys, construction setting-out, mine surveying and grade control, geomatics, GIS and 3D modelling, design and town planning, and survey equipment hire, from Gweru, Zimbabwe."
             />
 
             <PageHero

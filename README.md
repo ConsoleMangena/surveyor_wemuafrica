@@ -65,6 +65,28 @@ page as `company.phone_display`, `company.phone_href`, `company.whatsapp_url`, a
 
 Social profiles (Instagram, Facebook, TikTok) live in `config/company.php` under `social`.
 
+## Location and Google profile
+
+The practice is presented as a **Gweru** business on Third Street, matching its Google Business
+Profile (category: Land surveyor). Everything location-related is read from `config/company.php`:
+`city`, `address_street`, `address_locality`, `address_region`, `coordinates` and `service_areas`,
+which feed the header, footer, contact page, JSON-LD and sitemap.
+
+The Google review strip on the home and contact pages is driven by the `google` block in the same
+file:
+
+```php
+'google' => [
+    'rating' => 5.0,          // set to null to hide the strip entirely
+    'reviews' => 3,
+    'category' => 'Land surveyor',
+    'url' => 'https://www.google.com/maps/search/?api=1&query=Surveyor%20WemuAfrica%20Gweru',
+],
+```
+
+Update `rating` and `reviews` when the profile changes; the site is not quoting anything it cannot
+source. Opening hours are deliberately not published until they are confirmed.
+
 ## Where the content lives
 
 Editorial content is seeded into the database so it can be edited without touching JSX:

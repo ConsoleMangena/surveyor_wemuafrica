@@ -164,7 +164,7 @@ export default function EnquiryForm({ projectTypes = [], serviceOptions = [], in
                         value={data.location}
                         onChange={(event) => setData('location', event.target.value)}
                         className={fieldClass}
-                        placeholder="e.g. Kadoma, Harare"
+                        placeholder="e.g. Gweru, Kwekwe"
                     />
                     <Error message={errors.location} />
                 </div>

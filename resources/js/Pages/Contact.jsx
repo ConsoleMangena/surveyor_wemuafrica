@@ -1,5 +1,6 @@
 import Accordion from '@/Components/Accordion';
 import EnquiryForm from '@/Components/EnquiryForm';
+import GoogleRating from '@/Components/GoogleRating';
 import PageHero from '@/Components/PageHero';
 import Reveal from '@/Components/Reveal';
 import Seo from '@/Components/Seo';
@@ -92,6 +93,12 @@ export default function Contact({ projectTypes, serviceOptions, preselect = {}, 
                             <Reveal>
                                 <div className="border border-silver/15 bg-ink-soft p-6">
                                     <p className="label text-signal">Direct channels</p>
+                                    <p className="mt-4 text-sm leading-relaxed text-silver">
+                                        {company.address_street}, {company.city}, {company.country}
+                                    </p>
+                                    <div className="border-t border-silver/10 pt-4">
+                                        <GoogleRating />
+                                    </div>
                                     <ul className="mt-5 divide-y divide-silver/10">
                                         {Object.entries(company.social).map(([key, url]) => (
                                             <li key={key}>

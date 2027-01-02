@@ -9,7 +9,9 @@ Read `README.md` first; it covers setup, content locations and the image pipelin
   testimonials, registration numbers or certifications. Copy must stay defensible. Where a fact
   is unknown (phone, email, address), it is config- and env-driven and hidden when empty rather
   than replaced with a placeholder. The details the client confirmed are configured and live:
-  `0779933841` for phone and WhatsApp, `info@surveyorwemuafrica.co.zw` for email.
+  `0779933841` for phone and WhatsApp, `info@surveyorwemuafrica.co.zw` for email. The base is
+  Gweru, Third Street, and the 5.0 Google rating with 3 reviews comes from the business's Google
+  Business Profile; both live only in `config/company.php`, so update them there and nowhere else.
 - **No em dashes in copy.** Long dashes (—) stacked through marketing copy are the loudest
   machine-written tell. Use a full stop, comma, colon, semicolon or brackets instead. The
   middle dot (·) is a deliberate design separator in labels and titles and stays.

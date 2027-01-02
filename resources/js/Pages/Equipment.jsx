@@ -35,7 +35,7 @@ export default function Equipment({ items, faqs }) {
         <>
             <Seo
                 title="Survey equipment hire"
-                description="Total station, DGPS/RTK GNSS, automatic and dumpy levels, theodolites and survey drone hire in Harare, Zimbabwe, with an operator available if required."
+                description="Total station, DGPS/RTK GNSS, automatic and dumpy levels, theodolites and survey drone hire in Gweru, Zimbabwe, with an operator available if required."
             />
 
             <PageHero

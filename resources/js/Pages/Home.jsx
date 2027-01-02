@@ -1,7 +1,8 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import Accordion from '@/Components/Accordion';
 import Button from '@/Components/Button';
 import FieldworkGrid from '@/Components/FieldworkGrid';
+import GoogleRating from '@/Components/GoogleRating';
 import Photo from '@/Components/Photo';
 import Reveal from '@/Components/Reveal';
 import Seo from '@/Components/Seo';
@@ -12,26 +13,26 @@ import SiteLayout from '@/Layouts/SiteLayout';
 const PILLARS = [
     {
         index: '01',
-        title: 'Mine surveying',
-        copy: 'Grade control, development setting out, volumes and deformation monitoring underground and on surface.',
-        icon: 'instrument',
+        title: 'Land surveying',
+        copy: 'Boundary identification, beacon relocation, pegging, subdivision and consolidation layouts, area schedules.',
+        icon: 'beacon',
     },
     {
         index: '02',
-        title: 'Surveying & engineering',
-        copy: 'Topographic detail, contours, setting out, as-builts and earthworks quantities to design tolerance.',
+        title: 'Engineering surveying',
+        copy: 'Topographic detail, contours, construction setting-out, road and level work, as-builts and earthworks quantities.',
         icon: 'contour',
     },
     {
         index: '03',
-        title: 'Land & boundaries',
-        copy: 'Boundary identification and pegging, subdivision and consolidation layouts, area schedules.',
-        icon: 'beacon',
+        title: 'Mine surveying',
+        copy: 'Grade control, development setting out, mine mapping, volumes and deformation monitoring underground and on surface.',
+        icon: 'instrument',
     },
     {
         index: '04',
-        title: 'GIS & modelling',
-        copy: 'Drone and GNSS capture, georeferenced geodatabases, 3D terrain models and change detection.',
+        title: 'Geomatics & GIS',
+        copy: 'GNSS and drone capture, GIS mapping, spatial data processing, 3D terrain models and change detection.',
         icon: 'layers',
     },
 ];
@@ -64,17 +65,19 @@ const PROCESS = [
     },
 ];
 
-const HERO_FACTS = [
-    { label: 'Base', value: 'Harare, ZW' },
-    { label: 'Disciplines', value: 'Survey · GIS · Mining' },
+const heroFacts = (company) => [
+    { label: 'Base', value: `${company.city}, ZW` },
+    { label: 'Disciplines', value: 'Land · Eng · Mining' },
     { label: 'Coverage', value: 'Nationwide' },
     { label: 'Instruments', value: 'TS · GNSS · UAV' },
 ];
 
 export default function Home({ hero, feature, services, fieldwork, equipment, faqs }) {
+    const { company } = usePage().props;
+
     return (
         <>
-            <Seo description="Surveyor WemuAfrica is a Harare-based surveying, GIS and mining consultancy: mine surveying and grade control, topographic and boundary surveys, 3D terrain modelling, plans, BOQs and survey equipment hire across Zimbabwe." />
+            <Seo description="Surveyor WemuAfrica is a land surveying and geomatics practice in Gweru, Zimbabwe. Boundary and cadastral surveys, topographical and engineering surveys, construction setting-out, mine surveying, GIS mapping, 3D terrain models, drawings and survey equipment hire." />
 
             {/* ---------------------------------------------------------- hero */}
             <section className="relative overflow-hidden border-b border-silver/12 bg-ink">
@@ -92,7 +95,7 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-70" />
                                         <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
                                     </span>
-                                    Harare, Zimbabwe · Fieldwork active
+                                    {company.city}, {company.country} · Fieldwork active
                                 </p>
 
                                 <h1 className="display-xl mt-7 text-bone">
@@ -102,9 +105,10 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                                 </h1>
 
                                 <p className="mt-8 max-w-xl text-[1.0625rem] leading-relaxed text-silver">
-                                    Mine surveying, topographic and boundary work, GIS and land consultancy
-                                    from Harare. Measured with total station, GNSS and drone, delivered as
-                                    drawings, models and reports that hold up on site.
+                                    Land surveying, geomatics and engineering surveying from {company.city}.
+                                    Boundaries and beacons, topographical and setting-out work, mine
+                                    surveying, GIS mapping and 3D models, delivered as drawings and reports
+                                    that hold up on site.
                                 </p>
 
                                 <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -118,7 +122,7 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                             </div>
 
                             <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-silver/15 pt-6 sm:grid-cols-4">
-                                {HERO_FACTS.map((fact) => (
+                                {heroFacts(company).map((fact) => (
                                     <div key={fact.label} className="min-w-0">
                                         <dt className="label text-silver-dim">{fact.label}</dt>
                                         <dd className="coord mt-2 leading-relaxed text-bone">{fact.value}</dd>
@@ -165,6 +169,17 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                 </div>
             </section>
 
+            {/* --------------------------------------------------- trust bar */}
+            <div className="border-b border-silver/12 bg-ink-soft">
+                <div className="mx-auto flex max-w-[86rem] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 md:px-8">
+                    <GoogleRating />
+                    <p className="coord text-silver-dim">
+                        {company.google?.category ?? 'Land surveyor'} · {company.city},{' '}
+                        {company.country} · {company.address_street}
+                    </p>
+                </div>
+            </div>
+
             {/* --------------------------------------------------- statement */}
             <section className="border-b border-ink/10 bg-bone py-20 text-ink md:py-28">
                 <div className="mx-auto max-w-[86rem] px-5 md:px-8">
@@ -188,7 +203,7 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                             <p>
                                 The practice is led by{' '}
                                 <strong className="font-medium text-ink">Moreblessing Kunaka</strong>, a
-                                surveyor based in Harare, supported by field crews and drafting capacity
+                                surveyor based in Gweru, supported by field crews and drafting capacity
                                 mobilised to site. Work ranges from a single pick-up round to a full
                                 topographic capture, drawings and bills of quantities.
                             </p>
@@ -375,8 +390,8 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                             </ul>
 
                             <div className="mt-10 flex flex-wrap items-center gap-4">
-                                <Button href="/services/mine-surveying" withArrow>
-                                    Mine surveying &amp; grade control
+                                <Button href="/services/land-surveys" withArrow>
+                                    Land &amp; boundary surveying
                                 </Button>
                                 <Link
                                     href="/fieldwork"

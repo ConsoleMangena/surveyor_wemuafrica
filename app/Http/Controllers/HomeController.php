@@ -18,16 +18,16 @@ class HomeController extends Controller
         return Inertia::render('Home', [
             'hero' => [
                 'primary' => $photos->image(
-                    'surveyor-total-station-operation',
-                    'Surveyor observing from a total station against a development face underground',
+                    'underground-blue-total-station',
+                    'Surveyor operating a total station underground with cap lamp illumination',
                 ),
                 'secondary' => $photos->image(
-                    'underground-surveyor-portrait',
-                    'Mine surveyor in PPE on an underground production level',
+                    'gnss-controller-reservoir-site',
+                    'Handheld GNSS field controller overlooking civil formwork and water',
                 ),
                 'tertiary' => $photos->image(
-                    'total-station-field-book',
-                    'Total station set up with a field book during an observation round',
+                    'gnss-pole-bubble-level',
+                    'Circular bubble level held centre on a GNSS rover pole during field setup',
                 ),
             ],
             'feature' => [
@@ -36,18 +36,28 @@ class HomeController extends Controller
                     'Survey reference marks painted on a stope face underground',
                 ),
                 'drift' => $photos->image(
-                    'development-drift-lighting',
-                    'Development drift lit for a survey pick-up',
+                    'surveyor-access-drift-case',
+                    'Surveyor carrying cased instruments down a lit underground drift',
                 ),
                 'chamber' => $photos->image(
-                    'underground-chamber-lighting',
-                    'Chamber intersection surveyed for monthly volume reconciliation',
+                    'total-station-underground-setup',
+                    'Total station levelled on a tripod inside an underground drive',
                 ),
             ],
             'services' => Service::query()->ordered()->get()
                 ->map(fn (Service $service) => $presenter->service($service))
                 ->all(),
-            'fieldwork' => FieldworkEntry::query()->ordered()->limit(6)->get()
+            'fieldwork' => FieldworkEntry::query()
+                ->whereIn('photo', [
+                    'underground-surveyor-portrait',
+                    'development-drift-lighting',
+                    'grade-control-face-mark',
+                    'total-station-field-book',
+                    'tripod-setup-rock-face',
+                    'rebar-column-setting-out',
+                ])
+                ->ordered()
+                ->get()
                 ->map(fn (FieldworkEntry $entry) => $presenter->fieldwork($entry))
                 ->all(),
             'equipment' => EquipmentItem::query()->ordered()->get()

@@ -56,7 +56,7 @@ export default function ServicesIndex({ services, categories }) {
                                                 image={service.image}
                                                 alt={service.title}
                                                 sizes="(min-width: 1024px) 42vw, 92vw"
-                                                className="h-full min-h-[16rem] w-full object-cover grayscale transition duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                                                className="h-full min-h-[16rem] w-full object-cover object-[center_30%] grayscale transition duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
                                             />
                                         ) : null}
                                         <span className="absolute left-5 top-5 bg-ink/85 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-signal">

@@ -147,7 +147,7 @@ export default function ServiceShow({ service, related }) {
                                             image={item.image}
                                             alt={item.title}
                                             sizes="(min-width: 768px) 30vw, 92vw"
-                                            className="aspect-[16/10] w-full object-cover grayscale transition duration-700 group-hover:grayscale-0"
+                                            className="aspect-[16/10] w-full object-cover object-[center_30%] grayscale transition duration-700 group-hover:grayscale-0"
                                         />
                                     ) : null}
                                     <div className="flex flex-1 flex-col p-6">

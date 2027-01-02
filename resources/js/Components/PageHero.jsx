@@ -79,7 +79,7 @@ export default function PageHero({
                                     alt={imageAlt ?? ''}
                                     priority
                                     sizes="(min-width: 1024px) 40vw, 92vw"
-                                    className="aspect-[4/3] w-full object-cover"
+                                    className="aspect-[4/3] w-full object-cover object-[center_30%]"
                                 />
                                 {imageCaption ? (
                                     <figcaption className="coord border-t border-silver/12 px-1 pb-0 pt-2 text-silver-dim">

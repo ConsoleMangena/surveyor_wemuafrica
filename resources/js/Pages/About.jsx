@@ -211,7 +211,7 @@ export default function About({ images }) {
 
                         <Reveal delay={100} className="space-y-8">
                             <div className="grid grid-cols-2 gap-3">
-                                {[images.field, images.ladderway].map((image, index) => (
+                                {[images.field, images.mapping].map((image, index) => (
                                     <figure key={index} className="border border-ink/15 bg-ink/5 p-2">
                                         <Photo
                                             image={image}
@@ -220,7 +220,7 @@ export default function About({ images }) {
                                             className="aspect-square w-full object-cover"
                                         />
                                         <figcaption className="coord mt-2 text-ink/50">
-                                            {index === 0 ? 'Observation' : 'Access way'}
+                                            {index === 0 ? 'GNSS · field check' : 'Topographic · 1:50,000'}
                                         </figcaption>
                                     </figure>
                                 ))}

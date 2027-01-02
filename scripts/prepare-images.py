@@ -88,6 +88,66 @@ PHOTOS = {
         "Grade control reference pegged on a development face",
         "grade-control",
     ),
+    "underground-blue-total-station.jpeg": (
+        "underground-blue-total-station",
+        "Surveyor operating a total station underground with cap lamp",
+        "mine-surveying",
+    ),
+    "total-station-underground-setup.jpeg": (
+        "total-station-underground-setup",
+        "Total station levelled on a tripod inside an underground drive",
+        "survey-equipment",
+    ),
+    "surveyor-access-drift-case.jpeg": (
+        "surveyor-access-drift-case",
+        "Carrying survey gear down a lit underground drift",
+        "mine-surveying",
+    ),
+    "tripod-setup-rock-face.jpeg": (
+        "tripod-setup-rock-face",
+        "Setting up a survey tripod against an underground heading",
+        "mine-surveying",
+    ),
+    "gnss-pole-bubble-level.jpeg": (
+        "gnss-pole-bubble-level",
+        "Checking the circular bubble level on a GNSS rover pole",
+        "survey-equipment",
+    ),
+    "construction-scaffolding-gnss.jpeg": (
+        "construction-scaffolding-gnss",
+        "GNSS RTK pick-up inside steel scaffolding and formwork",
+        "engineering-surveying",
+    ),
+    "gnss-controller-reservoir-site.jpeg": (
+        "gnss-controller-reservoir-site",
+        "Handheld GNSS field controller overlooking civil works and water",
+        "engineering-surveying",
+    ),
+    "rebar-column-setting-out.jpeg": (
+        "rebar-column-setting-out",
+        "Column reinforcement cage checked inside structural formwork",
+        "engineering-surveying",
+    ),
+    "gnss-rover-sunrise-embankment.jpeg": (
+        "gnss-rover-sunrise-embankment",
+        "Early-morning GNSS rover and controller on an embankment",
+        "gnss-rtk",
+    ),
+    "gnss-base-station-tripod.jpeg": (
+        "gnss-base-station-tripod",
+        "GNSS base station established on a tripod in open bush",
+        "gnss-rtk",
+    ),
+    "gnss-base-rover-field-setup.jpeg": (
+        "gnss-base-rover-field-setup",
+        "RTK rover with base receivers running across rocky terrain",
+        "gnss-rtk",
+    ),
+    "zimbabwe-topo-map-sheet.jpeg": (
+        "zimbabwe-topo-map-sheet",
+        "Published 1:50,000 Zimbabwe topographic map sheet reference",
+        "topographical",
+    ),
 }
 
 WIDTHS = (480, 900, 1600)

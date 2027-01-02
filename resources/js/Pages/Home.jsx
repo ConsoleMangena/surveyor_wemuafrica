@@ -135,16 +135,16 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                             <div className="tick-frame relative border border-silver/15 p-2">
                                 <Photo
                                     image={hero.primary}
-                                    alt="Surveyor observing from a total station against a development face underground"
+                                    alt={hero.primary?.alt ?? 'Surveyor operating a total station underground'}
                                     priority
                                     sizes="(min-width: 1024px) 44vw, 92vw"
-                                    className="aspect-[4/5] w-full object-cover"
+                                    className="aspect-[4/5] w-full object-cover object-top"
                                 />
                                 <div className="absolute inset-x-2 bottom-2 bg-gradient-to-t from-ink via-ink/70 to-transparent px-4 pb-4 pt-14">
-                                    <p className="label text-signal-soft">Development end · underground</p>
+                                    <p className="label text-signal-soft">Underground · total station</p>
                                     <p className="mt-2 text-sm leading-snug text-bone">
-                                        Observation round against the face, where the next direction is
-                                        decided.
+                                        Control round on an underground level, keeping line and grade on
+                                        plan.
                                     </p>
                                 </div>
                             </div>
@@ -159,7 +159,7 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                                             className="aspect-square w-full object-cover"
                                         />
                                         <figcaption className="coord mt-2 truncate text-silver-dim">
-                                            {index === 0 ? 'Shift start · PPE check' : 'Field book · logged'}
+                                            {index === 0 ? 'Civil works · GNSS' : 'GNSS pole · levelled'}
                                         </figcaption>
                                     </figure>
                                 ))}
@@ -271,7 +271,7 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                                                 image={service.image}
                                                 alt={service.title}
                                                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw"
-                                                className="aspect-[16/10] w-full object-cover grayscale transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                                                className="aspect-[16/10] w-full object-cover object-[center_30%] grayscale transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                                             />
                                         ) : null}
                                         <span className="absolute left-4 top-4 bg-ink/85 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.2em] text-signal">
@@ -336,23 +336,23 @@ export default function Home({ hero, feature, services, fieldwork, equipment, fa
                                 <figure className="border border-silver/15">
                                     <Photo
                                         image={feature.drift}
-                                        alt="Development drift lit for a survey pick-up"
+                                        alt={feature.drift?.alt ?? 'Surveyor carrying cased instruments down a lit underground drift'}
                                         sizes="(min-width: 1024px) 15vw, 45vw"
-                                        className="aspect-square w-full object-cover"
+                                        className="aspect-square w-full object-cover object-[center_35%]"
                                     />
                                     <figcaption className="coord border-t border-silver/12 bg-ink/60 px-3 py-2 text-silver-dim">
-                                        Drift · pick-up
+                                        Access drift · gear
                                     </figcaption>
                                 </figure>
                                 <figure className="border border-silver/15">
                                     <Photo
                                         image={feature.chamber}
-                                        alt="Chamber intersection surveyed for monthly volume reconciliation"
+                                        alt={feature.chamber?.alt ?? 'Total station levelled on a tripod inside an underground drive'}
                                         sizes="(min-width: 1024px) 15vw, 45vw"
-                                        className="aspect-square w-full object-cover"
+                                        className="aspect-square w-full object-cover object-[center_30%]"
                                     />
                                     <figcaption className="coord border-t border-silver/12 bg-ink/60 px-3 py-2 text-silver-dim">
-                                        Chamber · volumes
+                                        Station setup · underground
                                     </figcaption>
                                 </figure>
                             </div>

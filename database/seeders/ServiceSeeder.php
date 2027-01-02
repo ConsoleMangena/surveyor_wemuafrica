@@ -26,7 +26,7 @@ class ServiceSeeder extends Seeder
                     'Field data packaged for a registered land surveyor to lodge',
                 ],
                 'applications' => ['Residential stands', 'Commercial stands', 'Farm boundaries', 'Subdivision', 'Consolidation'],
-                'photo' => 'underground-tunnel-service-cables',
+                'photo' => 'gnss-base-station-tripod',
                 'sort_order' => 1,
             ],
             [
@@ -45,7 +45,7 @@ class ServiceSeeder extends Seeder
                     'As-built verification, cut-and-fill and earthworks quantities',
                 ],
                 'applications' => ['Civil works', 'Roads and infrastructure', 'Plant and infrastructure', 'Tailings and dams', 'Irrigation'],
-                'photo' => 'survey-marks-rock-face',
+                'photo' => 'construction-scaffolding-gnss',
                 'sort_order' => 2,
             ],
             [
@@ -84,7 +84,7 @@ class ServiceSeeder extends Seeder
                     '3D terrain models and repeat surveys for change detection',
                 ],
                 'applications' => ['Exploration targeting', 'Pit and stockpile monitoring', 'Utilities and wayleaves', 'Environmental records', 'Small-scale mining'],
-                'photo' => 'underground-chamber-lighting',
+                'photo' => 'gnss-rover-sunrise-embankment',
                 'sort_order' => 4,
             ],
             [
@@ -103,7 +103,7 @@ class ServiceSeeder extends Seeder
                     'Property listings with surveyed extents',
                 ],
                 'applications' => ['Housing', 'Commercial buildings', 'Warehousing', 'Farm structures', 'Small developments'],
-                'photo' => 'loading-equipment-underground',
+                'photo' => 'zimbabwe-topo-map-sheet',
                 'sort_order' => 5,
             ],
             [
@@ -122,7 +122,7 @@ class ServiceSeeder extends Seeder
                     'Optional operator and data processing add-on',
                 ],
                 'applications' => ['Contractors', 'Small-scale miners', 'Consultants', 'Training institutions', 'Property developers'],
-                'photo' => 'total-station-field-book',
+                'photo' => 'gnss-base-rover-field-setup',
                 'sort_order' => 6,
             ],
         ];

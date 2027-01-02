@@ -142,5 +142,147 @@
       480,
       900
     ]
+  },
+  {
+    "slug": "underground-blue-total-station",
+    "caption": "Surveyor operating a total station underground with cap lamp",
+    "tag": "mine-surveying",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "total-station-underground-setup",
+    "caption": "Total station levelled on a tripod inside an underground drive",
+    "tag": "survey-equipment",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "surveyor-access-drift-case",
+    "caption": "Carrying survey gear down a lit underground drift",
+    "tag": "mine-surveying",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "tripod-setup-rock-face",
+    "caption": "Setting up a survey tripod against an underground heading",
+    "tag": "mine-surveying",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "gnss-pole-bubble-level",
+    "caption": "Checking the circular bubble level on a GNSS rover pole",
+    "tag": "survey-equipment",
+    "width": 2160,
+    "height": 2880,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "construction-scaffolding-gnss",
+    "caption": "GNSS RTK pick-up inside steel scaffolding and formwork",
+    "tag": "engineering-surveying",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "gnss-controller-reservoir-site",
+    "caption": "Handheld GNSS field controller overlooking civil works and water",
+    "tag": "engineering-surveying",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "rebar-column-setting-out",
+    "caption": "Column reinforcement cage checked inside structural formwork",
+    "tag": "engineering-surveying",
+    "width": 768,
+    "height": 1024,
+    "renditions": [
+      480
+    ]
+  },
+  {
+    "slug": "gnss-rover-sunrise-embankment",
+    "caption": "Early-morning GNSS rover and controller on an embankment",
+    "tag": "gnss-rtk",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "gnss-base-station-tripod",
+    "caption": "GNSS base station established on a tripod in open bush",
+    "tag": "gnss-rtk",
+    "width": 3024,
+    "height": 4032,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "gnss-base-rover-field-setup",
+    "caption": "RTK rover with base receivers running across rocky terrain",
+    "tag": "gnss-rtk",
+    "width": 1920,
+    "height": 2560,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
+  },
+  {
+    "slug": "zimbabwe-topo-map-sheet",
+    "caption": "Published 1:50,000 Zimbabwe topographic map sheet reference",
+    "tag": "topographical",
+    "width": 2160,
+    "height": 2880,
+    "renditions": [
+      480,
+      900,
+      1600
+    ]
   }
 ]

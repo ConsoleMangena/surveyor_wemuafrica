@@ -17,12 +17,12 @@ class AboutController extends Controller
                     'Surveyor WemuAfrica principal in PPE underground',
                 ),
                 'field' => $photos->image(
-                    'total-station-field-book',
-                    'Total station with field book during an observation round',
+                    'gnss-pole-bubble-level',
+                    'Checking the circular bubble level on a GNSS rover pole',
                 ),
-                'ladderway' => $photos->image(
-                    'ladderway-access-tunnel',
-                    'Ladderway access surveyed through an underground raise',
+                'mapping' => $photos->image(
+                    'zimbabwe-topo-map-sheet',
+                    'Published 1:50,000 Surveyor-General Zimbabwe topographic map sheet',
                 ),
             ],
         ]);

@@ -24,10 +24,11 @@ Read `README.md` first; it covers setup, content locations and the image pipelin
   brand appears — header, footer, icons, structured data. Never substitute an SVG monogram or
   redraw it, and keep the rendered height at `h-12` or more so the name inside the ring stays
   legible.
-- **Deployment keeps the app out of the web root.** cPanel serves `public_html` only, so the
-  application lives in `~/surveyor` and `deploy/public_html/index.php` bridges the two. Build
-  the uploads with `python deploy/package.py`; never copy application files into `public_html`
-  and never commit `dist/`. The runbook is `deploy/README.md`.
+- **Deployment keeps the app out of the web root.** cPanel serves `public_html` only, so keep
+  the application outside `public_html` (for example `~/surveyor`) and place only the web
+  files (`build/`, `images/`, `robots.txt`, `.htaccess` and a bridged `index.php` calling
+  `$app->usePublicPath(__DIR__)`) in `~/public_html`. Never copy application files into
+  `public_html` and never commit `dist/`.
 - **Phone numbers go through `App\Support\Phone`.** Configure the local form
   (`0779933841`); the class derives display text, `tel:` and `wa.me` links, and
   `HandleInertiaRequests` shares them as `company.phone_display`, `company.phone_href`,

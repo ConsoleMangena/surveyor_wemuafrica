@@ -14,8 +14,8 @@
 /.zed
 /auth.json
 /node_modules
-# public/build is committed on purpose: cPanel has no Node, and the deploy
-# script serves these hashed files straight from the repository.
+# public/build is committed on purpose: cPanel has no Node, so the built
+# hashed assets can be served straight from the repository.
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
@@ -27,5 +27,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# deployment archives built by deploy/package.py
+# local deployment archives
 /dist

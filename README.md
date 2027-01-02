@@ -139,30 +139,13 @@ whitelisting, contact-form prefill from a service link, and the sitemap.
 ## Deploying
 
 The production target is cPanel shared hosting, where only `public_html` is reachable from the
-web. **[deploy/README.md](deploy/README.md) is the full runbook**. From the cPanel terminal:
+web. Keep the Laravel application outside `public_html` (for example in `~/surveyor`) and place
+only the contents of `public/` (`build/`, `images/`, `robots.txt`, `.htaccess` and an updated
+`index.php` that points at `../surveyor` and calls `$app->usePublicPath(__DIR__)`) inside
+`~/public_html`.
 
-```bash
-cd ~
-git clone https://github.com/ConsoleMangena/surveyor_wemuafrica.git surveyor
-bash ~/surveyor/deploy/cpanel-deploy.sh surveyorwemuafrica.co.zw
-```
-
-The script installs the production vendor, writes `.env` with a generated `APP_KEY`, seeds
-SQLite, copies the public files into `~/public_html` and caches config, routes and views.
-Re-running it redeploys. `public/build` is committed on purpose, because cPanel has no Node to
-build the assets.
-
-Without a terminal, package the same layout on your machine and upload it:
-
-```bash
-npm run build
-python deploy/package.py      # dist/surveyor-app.zip + dist/public_html.zip
-```
-
-Either way `deploy/public_html/index.php` points Laravel at `../surveyor` and tells it to resolve
-the Vite build and photo manifest from the web root, so no paths need editing by hand. The server
-needs **PHP 8.3+** and nothing else: the database is SQLite, and there is no queue worker or
-cron job.
+`public/build` is committed on purpose so assets do not need to be built on cPanel. The server
+needs **PHP 8.3+** with SQLite (`pdo_sqlite`, `sqlite3`) and no queue worker or cron job.
 
 Elsewhere (a VPS, Laravel Cloud, Docker), the standard arrangement is `public/` as the document
 root, `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_URL`, then:

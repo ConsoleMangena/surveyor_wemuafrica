@@ -1,0 +1,39 @@
+# Fallback protection and routing for when the repository is cloned directly
+# into a cPanel web root (public_html). Keeping the application outside
+# public_html (e.g. ~/surveyor) with document root or bridged index.php
+# pointing to public/ is still the recommended deployment layout.
+
+Options -Indexes
+
+# Block all dotfiles (.env, .git, .editorconfig, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block sensitive root/project file types and exact configuration files
+<FilesMatch "\.(env|sqlite|sqlite3|db|log|lock|sh|py|sql|md|yml|yaml)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(artisan|composer\.json|package\.json|package-lock\.json|phpunit\.xml|vite\.config\.js)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Explicitly deny direct access to non-public Laravel directories
+    RewriteRule ^(app|bootstrap|config|database|dist|node_modules|resources|routes|scripts|source-images|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # Route everything else into public/
+    RewriteRule ^$ public/index.php [L]
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Uncomment once AutoSSL has issued the certificate
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# </IfModule>
